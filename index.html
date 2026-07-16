@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔥 La Ira de Dios - Ministerio Policías de Jesucristo Rey</title>
+    <style>
+        :root {
+            --neon-pink: #ff2d95;
+            --neon-blue: #00d4ff;
+            --neon-purple: #b347ea;
+            --neon-gold: #ffcc00;
+            --neon-red: #ff3131;
+            --neon-green: #39ff14;
+            --neon-orange: #ff6b35;
+            --bg-dark: #0a0a0a;
+            --bg-card: #111111;
+            --text-glow: 0 0 10px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg-dark);
+            background-image:
+                radial-gradient(ellipse at 20% 50%, rgba(255, 45, 149, 0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(0, 212, 255, 0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 50% 80%, rgba(179, 71, 234, 0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 60%, rgba(255, 204, 0, 0.05) 0%, transparent 60%);
+            color: #e0e0e0;
+            font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+            line-height: 1.8;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Partículas de fondo animadas */
+        .particles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            animation: floatUp linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            5% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        /* Contenedor principal */
+        .main-container {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header principal */
+        .header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            position: relative;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--neon-red), var(--neon-orange), var(--neon-gold), transparent);
+            border-radius: 2px;
+            animation: headerLinePulse 3s ease-in-out infinite;
+        }
+
+        @keyframes headerLinePulse {
+            0%,
+            100% {
+                box-shadow: 0 0 20px var(--neon-red), 0 0 40px var(--neon-orange), 0 0 60px var(--neon-gold);
+            }
+            50% {
+                box-shadow: 0 0 35px var(--neon-red), 0 0 70px var(--neon-orange), 0 0 100px var(--neon-gold);
+            }
+        }
+
+        .header-fire-icon {
+            font-size: 4rem;
+            display: block;
+            animation: fireBounce 1s ease-in-out infinite;
+            filter: drop-shadow(0 0 30px #ff4500) drop-shadow(0 0 60px #ff6b35);
+        }
+
+        @keyframes fireBounce {
+            0%,
+            100% {
+                transform: translateY(0) scale(1);
+            }
+            50% {
+                transform: translateY(-15px) scale(1.15);
+            }
+        }
+
+        .main-title {
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #ff2d2d, #ff6b35, #ffcc00, #ff4444);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 25px rgba(255, 69, 0, 0.8)) drop-shadow(0 0 50px rgba(255, 107, 53, 0.5));
+            margin-bottom: 10px;
+            animation: titleGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes titleGlow {
+            0%,
+            100% {
+                filter: drop-shadow(0 0 25px rgba(255, 69, 0, 0.8)) drop-shadow(0 0 50px rgba(255, 107, 53, 0.5));
+            }
+            50% {
+                filter: drop-shadow(0 0 40px rgba(255, 69, 0, 1)) drop-shadow(0 0 80px rgba(255, 107, 53, 0.8)) drop-shadow(0 0 120px rgba(255, 204, 0, 0.6));
+            }
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: #ffcc00;
+            text-shadow: 0 0 15px rgba(255, 204, 0, 0.7), 0 0 30px rgba(255, 204, 0, 0.4);
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .verse-highlight {
+            display: inline-block;
+            background: rgba(255, 49, 49, 0.15);
+            border: 2px solid rgba(255, 49, 49, 0.5);
+            border-radius: 12px;
+            padding: 15px 25px;
+            margin: 15px 0;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #ff6b6b;
+            text-shadow: 0 0 20px rgba(255, 107, 107, 0.6);
+            box-shadow: 0 0 30px rgba(255, 49, 49, 0.2), inset 0 0 30px rgba(255, 49, 49, 0.05);
+            animation: versePulse 4s ease-in-out infinite;
+        }
+
+        @keyframes versePulse {
+            0%,
+            100% {
+                box-shadow: 0 0 30px rgba(255, 49, 49, 0.2), inset 0 0 30px rgba(255, 49, 49, 0.05);
+            }
+            50% {
+                box-shadow: 0 0 50px rgba(255, 49, 49, 0.4), inset 0 0 50px rgba(255, 49, 49, 0.1);
+            }
+        }
+
+        /* Secciones */
+        .section {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 35px 30px;
+            margin: 30px 0;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+        }
+
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 3px;
+            transition: left 0.6s ease;
+        }
+
+        .section:hover::before {
+            left: 0;
+        }
+
+        .section-1::before {
+            background: var(--neon-blue);
+            box-shadow: 0 0 20px var(--neon-blue), 0 0 40px var(--neon-blue);
+        }
+        .section-2::before {
+            background: var(--neon-orange);
+            box-shadow: 0 0 20px var(--neon-orange), 0 0 40px var(--neon-orange);
+        }
+        .section-3::before {
+            background: var(--neon-pink);
+            box-shadow: 0 0 20px var(--neon-pink), 0 0 40px var(--neon-pink);
+        }
+        .section-4::before {
+            background: var(--neon-green);
+            box-shadow: 0 0 20px var(--neon-green), 0 0 40px var(--neon-green);
+        }
+
+        .section-icon {
+            font-size: 2.5rem;
+            display: inline-block;
+            margin-bottom: 10px;
+            animation: iconFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes iconFloat {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .section-title {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .section-1 .section-title {
+            color: var(--neon-blue);
+            text-shadow: 0 0 20px rgba(0, 212, 255, 0.7), 0 0 40px rgba(0, 212, 255, 0.3);
+        }
+        .section-2 .section-title {
+            color: var(--neon-orange);
+            text-shadow: 0 0 20px rgba(255, 107, 53, 0.7), 0 0 40px rgba(255, 107, 53, 0.3);
+        }
+        .section-3 .section-title {
+            color: var(--neon-pink);
+            text-shadow: 0 0 20px rgba(255, 45, 149, 0.7), 0 0 40px rgba(255, 45, 149, 0.3);
+        }
+        .section-4 .section-title {
+            color: var(--neon-green);
+            text-shadow: 0 0 20px rgba(57, 255, 20, 0.7), 0 0 40px rgba(57, 255, 20, 0.3);
+        }
+
+        .section-verse {
+            background: rgba(255, 255, 255, 0.03);
+            border-left: 4px solid;
+            border-radius: 0 12px 12px 0;
+            padding: 15px 20px;
+            margin: 15px 0;
+            font-style: italic;
+            color: #d0d0d0;
+            transition: all 0.3s ease;
+        }
+
+        .section-1 .section-verse {
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.15);
+        }
+        .section-2 .section-verse {
+            border-color: var(--neon-orange);
+            box-shadow: 0 0 15px rgba(255, 107, 53, 0.15);
+        }
+        .section-3 .section-verse {
+            border-color: var(--neon-pink);
+            box-shadow: 0 0 15px rgba(255, 45, 149, 0.15);
+        }
+        .section-4 .section-verse {
+            border-color: var(--neon-green);
+            box-shadow: 0 0 15px rgba(57, 255, 20, 0.15);
+        }
+
+        .reflection-box {
+            background: rgba(179, 71, 234, 0.08);
+            border: 1px solid rgba(179, 71, 234, 0.3);
+            border-radius: 15px;
+            padding: 20px 25px;
+            margin-top: 20px;
+            position: relative;
+            box-shadow: 0 0 25px rgba(179, 71, 234, 0.1);
+        }
+
+        .reflection-box::before {
+            content: '💭';
+            position: absolute;
+            top: -18px;
+            left: 20px;
+            font-size: 1.8rem;
+            background: var(--bg-card);
+            padding: 0 10px;
+        }
+
+        .reflection-text {
+            color: #c9a0f0;
+            font-weight: 500;
+            text-shadow: 0 0 10px rgba(179, 71, 234, 0.4);
+        }
+
+        /* Sección final */
+        .final-section {
+            text-align: center;
+            background: linear-gradient(135deg, rgba(255, 45, 149, 0.1), rgba(0, 212, 255, 0.1), rgba(255, 204, 0, 0.08));
+            border: 2px solid rgba(255, 255, 255, 0.12);
+            border-radius: 25px;
+            padding: 40px 30px;
+            margin: 40px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .final-section::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(255, 204, 0, 0.05), transparent, rgba(255, 45, 149, 0.05), transparent);
+            animation: rotateGlow 10s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes rotateGlow {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .final-verse {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #ffcc00;
+            text-shadow: 0 0 20px rgba(255, 204, 0, 0.8), 0 0 40px rgba(255, 204, 0, 0.4);
+            margin: 20px 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cross-glow {
+            font-size: 5rem;
+            display: block;
+            animation: crossPulse 2s ease-in-out infinite;
+            filter: drop-shadow(0 0 40px rgba(255, 204, 0, 0.9)) drop-shadow(0 0 80px rgba(255, 107, 53, 0.7));
+            margin: 20px 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes crossPulse {
+            0%,
+            100% {
+                transform: scale(1);
+                filter: drop-shadow(0 0 40px rgba(255, 204, 0, 0.9)) drop-shadow(0 0 80px rgba(255, 107, 53, 0.7));
+            }
+            50% {
+                transform: scale(1.1);
+                filter: drop-shadow(0 0 60px rgba(255, 204, 0, 1)) drop-shadow(0 0 120px rgba(255, 107, 53, 0.9)) drop-shadow(0 0 180px rgba(255, 45, 45, 0.6));
+            }
+        }
+
+        /* Firma */
+        .signature {
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .signature-name {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffcc00, #ff6b35, #ff2d95);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 15px rgba(255, 204, 0, 0.6));
+            letter-spacing: 2px;
+        }
+
+        .signature-ministry {
+            font-size: 1.1rem;
+            color: #00d4ff;
+            text-shadow: 0 0 15px rgba(0, 212, 255, 0.6), 0 0 30px rgba(0, 212, 255, 0.3);
+            margin-top: 5px;
+            letter-spacing: 1px;
+        }
+
+        .badge-container {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(0, 0, 0, 0.6);
+            border: 2px solid rgba(255, 204, 0, 0.5);
+            border-radius: 50px;
+            padding: 15px 30px;
+            margin-top: 20px;
+            box-shadow: 0 0 30px rgba(255, 204, 0, 0.2), 0 0 60px rgba(255, 107, 53, 0.1);
+            animation: badgeGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes badgeGlow {
+            0%,
+            100% {
+                box-shadow: 0 0 30px rgba(255, 204, 0, 0.2), 0 0 60px rgba(255, 107, 53, 0.1);
+            }
+            50% {
+                box-shadow: 0 0 50px rgba(255, 204, 0, 0.5), 0 0 100px rgba(255, 107, 53, 0.3);
+            }
+        }
+
+        .badge-emoji {
+            font-size: 2.5rem;
+            animation: badgeBounce 2s ease-in-out infinite;
+        }
+
+        @keyframes badgeBounce {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            30% {
+                transform: translateY(-8px);
+            }
+            50% {
+                transform: translateY(0);
+            }
+            70% {
+                transform: translateY(-4px);
+            }
+        }
+
+        /* Línea divisoria */
+        .divider {
+            text-align: center;
+            margin: 30px 0;
+            font-size: 1.5rem;
+            letter-spacing: 5px;
+            background: linear-gradient(90deg, transparent, rgba(255, 204, 0, 0.5), transparent);
+            height: 2px;
+            position: relative;
+        }
+
+        .divider span {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--bg-dark);
+            padding: 0 15px;
+            font-size: 0.9rem;
+            color: rgba(255, 204, 0, 0.7);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #ff2d95, #ff6b35, #ffcc00);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, #ff6b9d, #ff8c5a, #ffdd44);
+            box-shadow: 0 0 15px rgba(255, 107, 53, 0.5);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-container {
+                padding: 10px;
+            }
+            .section {
+                padding: 25px 18px;
+                margin: 20px 0;
+                border-radius: 16px;
+            }
+            .header {
+                padding: 40px 15px 25px;
+            }
+            .main-title {
+                font-size: 1.5rem;
+            }
+            .badge-container {
+                flex-direction: column;
+                padding: 12px 20px;
+                gap: 6px;
+            }
+            .cross-glow {
+                font-size: 3.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Partículas de fondo -->
+    <div class="particles-container" id="particles"></div>
+
+    <!-- Contenido principal -->
+    <div class="main-container">
+
+        <!-- Header -->
+        <header class="header">
+            <span class="header-fire-icon">🔥</span>
+            <h1 class="main-title">La Ira de Dios Contra una Raza en Rebeldía</h1>
+            <p class="subtitle">📖 "La santidad de Dios exige justicia, pero su gracia ofrece salvación."</p>
+            <div class="verse-highlight">
+                "Porque la ira de Dios se revela desde el cielo contra toda impiedad e injusticia de los hombres."
+                <br><strong>📖 Romanos 1:18</strong>
+            </div>
+            <p style="margin-top:20px; color:#b0b0b0; max-width:700px; margin-left:auto; margin-right:auto;">
+                Vivimos en una generación que quiere escuchar acerca del amor de Dios ❤️, pero evita hablar de su justicia ⚖️.
+                Sin embargo, la Biblia enseña que Dios es perfectamente amoroso, pero también perfectamente santo.
+                Su ira no es un impulso descontrolado, sino su justa reacción contra el pecado.
+            </p>
+        </header>
+
+        <!-- Sección 1 -->
+        <div class="section section-1">
+            <span class="section-icon">🧑‍🤝‍🧑</span>
+            <h2 class="section-title">1. Toda la humanidad está en rebelión contra Dios</h2>
+            <p>El pecado no es simplemente lo que hacemos, sino la condición en la que nacemos desde la caída de Adán.</p>
+            <div class="section-verse">
+                <strong>📖 Romanos 3:23</strong><br>
+                "Por cuanto todos pecaron y están destituidos de la gloria de Dios."
+            </div>
+            <div class="section-verse">
+                <strong>📖 Efesios 2:3</strong><br>
+                "Éramos por naturaleza hijos de ira."
+            </div>
+            <div class="reflection-box">
+                <p class="reflection-text">
+                    <strong>💭 Reflexión</strong><br>
+                    Nadie puede decir: "Yo no necesito a Dios". Todos somos pecadores y necesitamos desesperadamente un Salvador.
+                </p>
+            </div>
+        </div>
+
+        <!-- Sección 2 -->
+        <div class="section section-2">
+            <span class="section-icon">⚖️</span>
+            <h2 class="section-title">2. La ira de Dios es una respuesta justa al pecado</h2>
+            <p>Dios no puede aprobar el mal ni pasar por alto la injusticia. Su santidad exige juicio.</p>
+            <div class="section-verse">
+                <strong>📖 Juan 3:36</strong><br>
+                "El que rehúsa creer en el Hijo... la ira de Dios está sobre él."
+            </div>
+            <div class="section-verse">
+                <strong>📖 Nahúm 1:3</strong><br>
+                "Jehová es tardo para la ira y grande en poder."
+            </div>
+            <div class="reflection-box">
+                <p class="reflection-text">
+                    <strong>💭 Reflexión</strong><br>
+                    La paciencia de Dios no significa que el pecado quede sin castigo. Él llama al arrepentimiento antes de que llegue el día del juicio.
+                </p>
+            </div>
+        </div>
+
+        <!-- Sección 3 -->
+        <div class="section section-3">
+            <span class="section-icon">✝️</span>
+            <h2 class="section-title">3. Cristo recibió la ira que nosotros merecíamos</h2>
+            <p>La mayor demostración del amor de Dios fue entregar a su Hijo para cargar el juicio que correspondía a los pecadores.</p>
+            <div class="section-verse">
+                <strong>📖 Romanos 5:8-9</strong><br>
+                "Justificados en su sangre, por Él seremos salvos de la ira."
+            </div>
+            <div class="section-verse">
+                <strong>📖 Isaías 53:5</strong><br>
+                "Mas él herido fue por nuestras rebeliones."
+            </div>
+            <div class="reflection-box">
+                <p class="reflection-text">
+                    <strong>💭 Reflexión</strong><br>
+                    En la cruz se encontraron la justicia y el amor de Dios. Jesús sufrió nuestro castigo para darnos su perdón.
+                </p>
+            </div>
+        </div>
+
+        <!-- Sección 4 -->
+        <div class="section section-4">
+            <span class="section-icon">❤️</span>
+            <h2 class="section-title">4. Hoy todavía hay esperanza</h2>
+            <p>Mientras hay vida, Dios sigue llamando al arrepentimiento.</p>
+            <div class="section-verse">
+                <strong>📖 Romanos 8:1</strong><br>
+                "Ninguna condenación hay para los que están en Cristo Jesús."
+            </div>
+            <div class="section-verse">
+                <strong>📖 1 Tesalonicenses 5:9</strong><br>
+                "Porque no nos ha puesto Dios para ira, sino para alcanzar salvación."
+            </div>
+            <div class="reflection-box">
+                <p class="reflection-text">
+                    <strong>💭 Reflexión</strong><br>
+                    No permanezcas en rebeldía. Corre a Cristo. Solo Él puede librarte de la ira venidera y darte vida eterna.
+                </p>
+            </div>
+        </div>
+
+        <!-- Sección Final -->
+        <div class="final-section">
+            <span class="cross-glow">✝️✨</span>
+            <h2 style="color:#ffcc00; text-shadow: 0 0 20px rgba(255,204,0,0.6); font-size:1.5rem; position:relative; z-index:1;">🙏 Reflexión Final</h2>
+            <p style="position:relative; z-index:1; color:#e8e8e8; margin-top:15px;">
+                La ira de Dios no contradice su amor; demuestra la perfección de su santidad. Si Dios no castigara el pecado,
+                no sería justo. Pero en su infinita misericordia abrió un camino de salvación mediante Jesucristo.
+            </p>
+            <p style="position:relative; z-index:1; color:#ffcc00; font-weight:600; margin-top:15px; text-shadow:0 0 10px rgba(255,204,0,0.5);">
+                ✨ El mismo Dios que juzga el pecado es el mismo que ofrece perdón al pecador arrepentido.
+            </p>
+            <div class="final-verse">
+                "El que cree en el Hijo tiene vida eterna; pero el que rehúsa creer en el Hijo no verá la vida,
+                sino que la ira de Dios está sobre él."
+                <br><strong>📖 Juan 3:36</strong>
+            </div>
+        </div>
+
+        <!-- Firma -->
+        <div class="signature">
+            <div class="divider"><span>⚡⚡⚡</span></div>
+            <p style="color:#b0b0b0; font-size:0.9rem;">Atte.</p>
+            <p class="signature-name">✍🏿👨🏿‍✈️ Pastor Romel Tenorio M.</p>
+            <div class="badge-container">
+                <span class="badge-emoji">🫶🏿</span>
+                <span class="signature-ministry">
+                    Líder del Ministerio Cristiano Internacional<br>
+                    <strong style="font-size:1.2rem;">Policías 🚔 de Jesucristo Rey 🫂👑</strong>
+                </span>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Generar partículas de fondo
+        const particlesContainer = document.getElementById('particles');
+        const neonColors = [
+            '#ff2d95', '#00d4ff', '#b347ea', '#ffcc00', '#ff3131',
+            '#39ff14', '#ff6b35', '#ff9a3c', '#ff2d55', '#00ff88'
+        ];
+
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+
+            const size = Math.random() * 5 + 2;
+            const color = neonColors[Math.floor(Math.random() * neonColors.length)];
+            const left = Math.random() * 100;
+            const duration = Math.random() * 12 + 8;
+            const delay = Math.random() * 10;
+
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+            particle.style.backgroundColor = color;
+            particle.style.left = left + '%';
+            particle.style.animationDuration = duration + 's';
+            particle.style.animationDelay = delay + 's';
+            particle.style.boxShadow = `0 0 ${size * 3}px ${color}, 0 0 ${size * 6}px ${color}`;
+
+            particlesContainer.appendChild(particle);
+
+            // Eliminar partícula después de la animación
+            setTimeout(() => {
+                if (particle.parentNode) {
+                    particle.remove();
+                }
+            }, (duration + delay) * 1000 + 500);
+        }
+
+        // Crear partículas iniciales
+        for (let i = 0; i < 50; i++) {
+            setTimeout(createParticle, Math.random() * 3000);
+        }
+
+        // Crear partículas continuamente
+        setInterval(() => {
+            if (particlesContainer.children.length < 60) {
+                createParticle();
+            }
+        }, 800);
+
+        // Efecto de hover en versículos
+        document.querySelectorAll('.section-verse').forEach(verse => {
+            verse.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateX(8px)';
+                this.style.transition = 'transform 0.3s ease';
+            });
+            verse.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateX(0)';
+            });
+        });
+
+        // Smooth scroll suave para una experiencia premium
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        console.log('🔥 Ministerio Cristiano Internacional Policías de Jesucristo Rey - Página Cargada con Éxito 🔥');
+        console.log('✝️ "El que cree en el Hijo tiene vida eterna" - Juan 3:36 ✝️');
+    </script>
+</body>
+</html>
